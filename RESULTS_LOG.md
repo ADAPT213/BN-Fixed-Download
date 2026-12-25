@@ -56,6 +56,24 @@ Engine sha256 `7893b2561bcfbf698fa259c8d67fc7907a02505aaec35735148752a25f9e6bc8`
 - Sweep of the same 11: verified 0, wrong-but-green 0,
   not repaired 11. The widened miner changed no outcome.
 
-## 2026-12-25 — Full-40 rerun (genesis4)
+## 2026-12-25 — Full-40 rerun (genesis4) — COMPLETED
 
-IN PROGRESS at the time of this entry. Tally appended on completion.
+Engine sha256 `7893b2561bcfbf698fa259c8d67fc7907a02505aaec35735148752a25f9e6bc8`.
+Same benchmark, same protocol, fresh bank (BN_G4_FULL).
+
+- **Programs 40 · PATCHED 19 · CORRECT 17 · overfit shipped 2 ·
+  NOT_REPAIRED 21.**
+- Verified (CORRECT): the genesis2 campaign's 16, reproduced in
+  full with no regressions, plus is_valid_parenthesization —
+  repaired by the derived stage (return guard `depth == 0`),
+  banked here for the first time.
+- Overfit shipped: 2, the same two programs as the genesis2 run —
+  bucketsort (stored OVERFIT; its record remains 10 held-out
+  judged of 15 required, NOT_SCORED under the protocol) and
+  rpn_eval (genuine overfit; **wrong-but-green, 1**). The derived
+  stage added no overfit.
+- Not repaired: 21 — GENERATION 11, SEARCH 9, RESOURCE 1 (knapsack).
+- Against the genesis2 control on identical material under
+  identical criteria: +1 verified, 0 regressions, overfit count
+  unchanged. The gain is the derived operator's program, and the
+  control arm for that program is the ablation logged above.
